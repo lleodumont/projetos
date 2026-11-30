@@ -352,7 +352,6 @@ html_template = """<!DOCTYPE html>
       <img src="__LOGO_URL__" class="brand-logo-img" alt="Petri & Brandt Advogados">
       <div class="corner-divider"></div>
       <div class="corner-area">__AREA__</div>
-      <div class="corner-oab">OAB/SP • OAB/ES • OAB/PR</div>
     </div>
   </div>
 
