@@ -5,45 +5,42 @@ ARTIFACT_DIR = "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_
 BRAND_DIR = "/home/antigravity/lleodumont/projetos/brand"
 
 logo_path = f"file://{BRAND_DIR}/logo.webp"
-bg1 = f"file://{ARTIFACT_DIR}/agro_producer_cprf_1796071785501.jpg"
-bg2 = f"file://{ARTIFACT_DIR}/farmer_left_silos_1796071962342.jpg"
-bg3 = f"file://{BRAND_DIR}/caso-divida.webp"
+bg1 = f"file://{BRAND_DIR}/bg_clean_01.png"
+bg2 = f"file://{BRAND_DIR}/bg_clean_02.png"
+bg3 = f"file://{BRAND_DIR}/bg_clean_03.png"
 
 ads = [
     {
         "id": "arte_petri_brandt_estilo_01",
         "bg": bg1,
-        "bg_pos": "center center",
         "line1": "Saiba que você",
         "pill": "pode alongar",
         "line2": "sua dívida rural",
         "accent_color": "#2DD4BF",  # Teal sofisticado igual ao image.png
         "qualifier": "Para dívidas rurais acima de R$500.000.",
-        "support": "A legislação do crédito rural prevê a repactuação do cronograma de pagamento com base na sua capacidade real de pagamento.",
+        "support": "A legislação do crédito rural prevê a prorrogação das parcelas mantendo os juros originais contratados.",
         "area": "DIREITO DO AGRONEGÓCIO"
     },
     {
         "id": "arte_petri_brandt_estilo_02",
         "bg": bg2,
-        "bg_pos": "left center",
         "line1": "Cédula de Crédito:",
         "pill": "você pode alongar",
         "line2": "o prazo das parcelas",
-        "accent_color": "#E5A93C",  # Dourado premium da Petri & Brandt
+        "accent_color": "#D4A359",  # Ouro fosco elegante institucional
         "qualifier": "Para dívidas rurais acima de R$500.000.",
-        "support": "Existem mecanismos previstos no Manual de Crédito Rural (MCR) e na Súmula 298 do STJ para prorrogação do financiamento.",
+        "support": "A Súmula 298 do STJ e o Manual de Crédito Rural asseguram o direito de readequar o cronograma de pagamento.",
         "area": "DEFESA DO PRODUTOR RURAL"
     },
     {
         "id": "arte_petri_brandt_estilo_03",
         "bg": bg3,
-        "bg_pos": "left center",
         "line1": "Dificuldade na safra?",
         "pill": "saiba como alongar",
-        "line2": "o seu financiamento",
-        "accent_color": "#C2A691",  # Areia refinada institucional
+        "line2": "o financiamento",
+        "accent_color": "#C2A691",  # Areia institucional
         "qualifier": "Para dívidas rurais acima de R$500.000.",
-        "support": "Em casos de quebra de colheita ou variação de preços, a lei permite readequar as datas de vencimento da operação.",
+        "support": "Em casos de quebra de safra ou oscilação de mercado, o produtor tem direito à repactuação dos vencimentos.",
         "area": "ADVOCACIA AGRONEGÓCIO"
     }
 ]
@@ -70,7 +67,7 @@ html_template = """<!DOCTYPE html>
     font-family: 'DM Sans', sans-serif;
   }
 
-  /* Fotografia Cinematográfica de Fundo */
+  /* Imagem de Fundo 100% nítida e natural */
   .bg-image {
     position: absolute;
     top: 0;
@@ -79,29 +76,33 @@ html_template = """<!DOCTYPE html>
     height: 1080px;
     background-image: url('__BG_URL__');
     background-size: cover;
-    background-position: __BG_POS__;
+    background-position: center;
     z-index: 1;
   }
 
-  /* Vinheta / Gradiente refinado na direita para dar legibilidade máxima */
-  .vignette-overlay {
+  /* Gradiente ultra suave SOMENTE na metade direita. O produtor à esquerda fica 100% nítido, natural e iluminado */
+  .right-shade-overlay {
     position: absolute;
     top: 0;
     left: 0;
     width: 1080px;
     height: 1080px;
-    background: radial-gradient(circle at 82% 28%, rgba(15, 23, 42, 0.72) 0%, rgba(15, 23, 42, 0.45) 45%, rgba(0, 0, 0, 0.15) 80%),
-                linear-gradient(to right, rgba(0,0,0,0) 25%, rgba(12, 18, 33, 0.68) 58%, rgba(10, 16, 29, 0.92) 100%),
-                linear-gradient(to top, rgba(10, 16, 29, 0.95) 0%, rgba(10, 16, 29, 0.3) 25%, transparent 60%);
+    background: linear-gradient(to right, 
+      rgba(0,0,0,0) 0%, 
+      rgba(0,0,0,0) 38%, 
+      rgba(15, 23, 42, 0.42) 55%, 
+      rgba(12, 18, 34, 0.82) 75%, 
+      rgba(10, 15, 28, 0.96) 100%
+    );
     z-index: 2;
   }
 
-  /* Bloco de Headline no Canto Superior Direito (Idêntico ao image.png) */
+  /* Bloco de Headline no Canto Superior Direito com TEXTO GRANDE e sem efeitos de neon */
   .headline-block {
     position: absolute;
-    top: 75px;
-    right: 55px;
-    width: 535px;
+    top: 52px;
+    right: 48px;
+    width: 510px;
     z-index: 10;
     display: flex;
     flex-direction: column;
@@ -110,105 +111,99 @@ html_template = """<!DOCTYPE html>
 
   .line-serif-1 {
     font-family: 'Playfair Display', Georgia, serif;
-    font-size: 58px;
+    font-size: 64px;
     font-weight: 700;
     color: #FFFFFF;
-    line-height: 1.08;
+    line-height: 1.05;
     letter-spacing: -0.5px;
-    text-shadow: 0 4px 20px rgba(0,0,0,0.7);
   }
 
-  /* Pílula translúcida com borda suave (Exata réplica do [ renegocia ] do image.png) */
+  /* Pílula translúcida fosca compacta (Exata réplica de image.png, sem neon) */
   .pill-badge-wrap {
     margin: 8px 0;
   }
 
   .pill-badge {
     display: inline-block;
-    padding: 2px 28px 6px 28px;
-    background: rgba(255, 255, 255, 0.13);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
+    padding: 2px 24px 6px 24px;
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
     border: 1.8px solid rgba(255, 255, 255, 0.45);
     border-radius: 999px;
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.38), inset 0 1px 2px rgba(255, 255, 255, 0.3);
   }
 
   .pill-badge span {
     font-family: 'Playfair Display', Georgia, serif;
     font-style: italic;
     font-weight: 600;
-    font-size: 54px;
+    font-size: 52px;
     color: #FFFFFF;
     letter-spacing: 0.5px;
-    text-shadow: 0 2px 10px rgba(0,0,0,0.6);
   }
 
   .line-serif-2 {
     font-family: 'Playfair Display', Georgia, serif;
-    font-size: 58px;
+    font-size: 64px;
     font-weight: 700;
     color: #FFFFFF;
-    line-height: 1.08;
+    line-height: 1.05;
     letter-spacing: -0.5px;
-    text-shadow: 0 4px 20px rgba(0,0,0,0.7);
   }
 
-  /* Linha fina de acento colorida abaixo do título */
+  /* Linha fina sólida de acento (sem neon, fosca e limpa) */
   .accent-rule {
-    width: 100%;
-    height: 3px;
+    width: 320px;
+    height: 4px;
     background: __ACCENT_COLOR__;
-    margin: 18px 0 22px 0;
+    margin: 16px 0 18px 0;
     border-radius: 2px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
   }
 
-  /* Filtro Mandatório: Para dívidas rurais acima de R$500.000. (Texto MAIOR e de alto impacto) */
+  /* Filtro Mandatório: TEXTO BEM MAIOR e de fácil leitura no celular */
   .qualifier-pill {
-    background: linear-gradient(135deg, rgba(23, 32, 61, 0.96), rgba(15, 21, 40, 0.98));
-    border: 1.5px solid rgba(194, 166, 145, 0.6);
+    background: #17203D; /* Azul escuro oficial da marca */
+    border: 1.8px solid rgba(194, 166, 145, 0.7);
     border-left: 6px solid __ACCENT_COLOR__;
     border-radius: 8px;
     padding: 13px 18px;
-    margin-bottom: 15px;
-    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
+    margin-bottom: 14px;
     width: 100%;
   }
 
   .qualifier-text {
     font-family: 'Rubik', sans-serif;
-    font-size: 23px;
+    font-size: 24px;
     font-weight: 800;
     color: #FFFFFF;
-    letter-spacing: -0.3px;
+    letter-spacing: -0.2px;
     line-height: 1.25;
   }
 
+  /* Subtexto Jurídico com Fonte Maior e sem promessa exagerada */
   .support-text {
     font-family: 'DM Sans', sans-serif;
-    font-size: 16.5px;
+    font-size: 18px;
     font-weight: 500;
     color: #E2E8F0;
-    line-height: 1.45;
-    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
-    margin-bottom: 22px;
+    line-height: 1.4;
+    margin-bottom: 20px;
     padding-left: 2px;
   }
 
-  /* Botão CTA Direto para WhatsApp (Mandatório do Usuário) */
+  /* Botão CTA Direto para WhatsApp (Maior, Limpo e sem neon) */
   .cta-badge {
     display: inline-flex;
     align-items: center;
-    gap: 10px;
+    gap: 12px;
     background: #FFFFFF;
-    color: #111827;
-    padding: 13px 24px;
+    color: #0F172A;
+    padding: 14px 26px;
     border-radius: 999px;
     font-family: 'Rubik', sans-serif;
     font-weight: 800;
-    font-size: 15px;
-    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55), 0 0 18px rgba(255, 255, 255, 0.35);
+    font-size: 15.5px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
     text-transform: uppercase;
     letter-spacing: 0.3px;
   }
@@ -220,15 +215,16 @@ html_template = """<!DOCTYPE html>
   }
 
   .cta-subtext {
-    margin-top: 11px;
+    margin-top: 10px;
     font-family: 'Rubik', sans-serif;
-    font-size: 14px;
+    font-size: 14.5px;
     font-weight: 700;
-    color: #F8FAFC;
-    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
+    color: #FFFFFF;
+    letter-spacing: -0.1px;
+    white-space: nowrap;
   }
 
-  /* Curva Orgânica Sofisticada no Canto Inferior Direito (IDÊNTICO ao image.png) */
+  /* Canto Inferior Direito Curvado (IDÊNTICO ao image.png, sem glow de neon) */
   .corner-badge-wrap {
     position: absolute;
     bottom: -35px;
@@ -261,20 +257,20 @@ html_template = """<!DOCTYPE html>
   .brand-logo-img {
     height: 52px;
     object-fit: contain;
-    filter: drop-shadow(0 2px 10px rgba(0,0,0,0.5)) brightness(0) invert(1);
+    filter: brightness(0) invert(1); /* 100% branca e nítida */
     margin-bottom: 12px;
   }
 
   .corner-divider {
     width: 180px;
     height: 1.5px;
-    background: linear-gradient(90deg, transparent, rgba(194, 166, 145, 0.85), transparent);
+    background: rgba(194, 166, 145, 0.75);
     margin-bottom: 9px;
   }
 
   .corner-area {
     font-family: 'Rubik', sans-serif;
-    font-size: 12px;
+    font-size: 12.5px;
     font-weight: 700;
     letter-spacing: 2px;
     color: #F1F5F9;
@@ -284,20 +280,20 @@ html_template = """<!DOCTYPE html>
 
   .corner-oab {
     font-family: 'DM Sans', sans-serif;
-    font-size: 11px;
+    font-size: 11.5px;
     font-weight: 500;
     letter-spacing: 1px;
-    color: #94A3B8;
+    color: #CBD5E1;
   }
 </style>
 </head>
 <body>
 
-  <!-- Imagem de Fundo de Alta Resolução -->
+  <!-- Imagem de Fundo (Produtor à esquerda, cara 100% desobstruída e iluminada) -->
   <div class="bg-image"></div>
-  <div class="vignette-overlay"></div>
+  <div class="right-shade-overlay"></div>
 
-  <!-- Bloco de Headline Superior Direito (Estilo Editorial Premium image.png) -->
+  <!-- Bloco de Texto Superior Direito (Fontes Maiores, sem neon) -->
   <div class="headline-block">
     <div class="line-serif-1">__LINE_1__</div>
     <div class="pill-badge-wrap">
@@ -330,20 +326,9 @@ html_template = """<!DOCTYPE html>
   <!-- Canto Inferior Direito Curvado (Identidade Visual Petri & Brandt) -->
   <div class="corner-badge-wrap">
     <svg class="corner-svg" viewBox="0 0 500 395" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <!-- Gradiente da banca: Ink Blue profundo (#17203d) -->
-        <linearGradient id="cornerGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#1B2644"/>
-          <stop offset="60%" stop-color="#121A30"/>
-          <stop offset="100%" stop-color="#0A0F1D"/>
-        </linearGradient>
-        <filter id="shadowFilter" x="-10%" y="-10%" width="130%" height="130%">
-          <feDropShadow dx="-8" dy="-8" stdDeviation="18" flood-color="#000000" flood-opacity="0.65"/>
-        </filter>
-      </defs>
-      <!-- Arco curvo orgânico exatamente igual ao image.png -->
-      <path d="M500 0 C310 30 145 150 0 395 L500 395 Z" fill="url(#cornerGrad)" filter="url(#shadowFilter)"/>
-      <path d="M500 0 C310 30 145 150 0 395" stroke="__ACCENT_COLOR__" stroke-width="2.5" stroke-opacity="0.8" fill="none"/>
+      <!-- Fundo Sólido Ink Blue elegante da banca -->
+      <path d="M500 0 C310 30 145 150 0 395 L500 395 Z" fill="#141C33"/>
+      <path d="M500 0 C310 30 145 150 0 395" stroke="__ACCENT_COLOR__" stroke-width="2.5" fill="none"/>
     </svg>
 
     <div class="corner-content">
@@ -361,7 +346,6 @@ html_template = """<!DOCTYPE html>
 
 for ad in ads:
     html_content = html_template.replace("__BG_URL__", ad["bg"])
-    html_content = html_content.replace("__BG_POS__", ad["bg_pos"])
     html_content = html_content.replace("__LINE_1__", ad["line1"])
     html_content = html_content.replace("__PILL__", ad["pill"])
     html_content = html_content.replace("__LINE_2__", ad["line2"])
