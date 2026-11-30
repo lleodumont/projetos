@@ -24,9 +24,9 @@ ads = [
     {
         "id": "arte_petri_brandt_estilo_02",
         "bg": bg2,
-        "line1": "Cédula de Crédito:",
-        "pill": "você pode alongar",
-        "line2": "o prazo das parcelas",
+        "line1": "Cédula Rural:",
+        "pill": "pode alongar",
+        "line2": "as suas parcelas",
         "accent_color": "#D4A359",  # Ouro fosco elegante institucional
         "qualifier": "Para dívidas rurais acima de R$500.000.",
         "support": "A Súmula 298 do STJ assegura o direito de readequar o cronograma de pagamento.",
@@ -35,8 +35,8 @@ ads = [
     {
         "id": "arte_petri_brandt_estilo_03",
         "bg": bg3,
-        "line1": "Dificuldade na safra?",
-        "pill": "saiba como alongar",
+        "line1": "Quebra de safra?",
+        "pill": "pode alongar",
         "line2": "o financiamento",
         "accent_color": "#C2A691",  # Areia institucional
         "qualifier": "Para dívidas rurais acima de R$500.000.",
@@ -97,12 +97,12 @@ html_template = """<!DOCTYPE html>
     z-index: 2;
   }
 
-  /* Bloco de Headline no Canto Superior Direito com TEXTOS BEM MAIORES */
+  /* Bloco de Headline no Canto Superior Direito perfeitamente dimensionado */
   .headline-block {
     position: absolute;
-    top: 45px;
-    right: 45px;
-    width: 535px;
+    top: 48px;
+    right: 48px;
+    width: 530px;
     z-index: 10;
     display: flex;
     flex-direction: column;
@@ -111,50 +111,56 @@ html_template = """<!DOCTYPE html>
 
   .line-serif-1 {
     font-family: 'Playfair Display', Georgia, serif;
-    font-size: 72px;
+    font-size: 64px;
     font-weight: 700;
     color: #FFFFFF;
-    line-height: 1.04;
+    line-height: 1.08;
     letter-spacing: -0.5px;
   }
 
-  /* Pílula translúcida fosca compacta (Exata réplica de image.png, sem neon) */
+  /* Pílula translúcida fosca compacta (Hugs the text tightly, sem deformações) */
   .pill-badge-wrap {
     margin: 8px 0;
+    display: block;
   }
 
   .pill-badge {
-    display: inline-block;
-    padding: 3px 26px 7px 26px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 3px 24px 6px 24px;
     background: rgba(255, 255, 255, 0.12);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
-    border: 2px solid rgba(255, 255, 255, 0.5);
+    border: 1.8px solid rgba(255, 255, 255, 0.45);
     border-radius: 999px;
+    white-space: nowrap;
+    width: fit-content;
   }
 
   .pill-badge span {
     font-family: 'Playfair Display', Georgia, serif;
     font-style: italic;
     font-weight: 600;
-    font-size: 58px;
+    font-size: 54px;
     color: #FFFFFF;
     letter-spacing: 0.5px;
+    line-height: 1.1;
   }
 
   .line-serif-2 {
     font-family: 'Playfair Display', Georgia, serif;
-    font-size: 72px;
+    font-size: 64px;
     font-weight: 700;
     color: #FFFFFF;
-    line-height: 1.04;
+    line-height: 1.08;
     letter-spacing: -0.5px;
   }
 
   /* Linha fina sólida de acento (sem neon, fosca e limpa) */
   .accent-rule {
-    width: 340px;
-    height: 4.5px;
+    width: 320px;
+    height: 4px;
     background: __ACCENT_COLOR__;
     margin: 16px 0 18px 0;
     border-radius: 2px;
@@ -174,17 +180,17 @@ html_template = """<!DOCTYPE html>
 
   .qualifier-text {
     font-family: 'Rubik', sans-serif;
-    font-size: 27px;
+    font-size: 26px;
     font-weight: 800;
     color: #FFFFFF;
     letter-spacing: -0.3px;
     line-height: 1.25;
   }
 
-  /* Subtexto Jurídico com Fonte BEM Maior (21px) */
+  /* Subtexto Jurídico Informativo */
   .support-text {
     font-family: 'DM Sans', sans-serif;
-    font-size: 20px;
+    font-size: 19px;
     font-weight: 500;
     color: #E2E8F0;
     line-height: 1.38;
@@ -192,7 +198,7 @@ html_template = """<!DOCTYPE html>
     padding-left: 2px;
   }
 
-  /* Botão CTA com a frase completa DENTRO do botão (perfeitamente contido e sem cortes) */
+  /* Botão CTA com a frase completa DENTRO do botão */
   .cta-badge {
     display: inline-flex;
     align-items: center;
@@ -207,8 +213,8 @@ html_template = """<!DOCTYPE html>
   }
 
   .cta-badge svg {
-    width: 32px;
-    height: 32px;
+    width: 30px;
+    height: 30px;
     fill: #25D366;
     flex-shrink: 0;
   }
@@ -222,7 +228,7 @@ html_template = """<!DOCTYPE html>
   .cta-main-text {
     font-family: 'Rubik', sans-serif;
     font-weight: 900;
-    font-size: 16px;
+    font-size: 15.5px;
     line-height: 1.15;
     color: #0F172A;
     text-transform: uppercase;
@@ -232,7 +238,7 @@ html_template = """<!DOCTYPE html>
   .cta-sub-text {
     font-family: 'Rubik', sans-serif;
     font-weight: 700;
-    font-size: 14.5px;
+    font-size: 14px;
     line-height: 1.2;
     color: #166534; /* Verde escuro sofisticado */
     letter-spacing: -0.1px;
@@ -257,8 +263,8 @@ html_template = """<!DOCTYPE html>
   /* Conteúdo Institucional dentro do canto inferior direito */
   .corner-content {
     position: absolute;
-    bottom: 48px;
-    right: 48px;
+    bottom: 50px;
+    right: 50px;
     z-index: 25;
     width: 320px;
     display: flex;
@@ -289,15 +295,6 @@ html_template = """<!DOCTYPE html>
     letter-spacing: 2px;
     color: #F1F5F9;
     text-transform: uppercase;
-    margin-bottom: 2px;
-  }
-
-  .corner-oab {
-    font-family: 'DM Sans', sans-serif;
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: 1px;
-    color: #CBD5E1;
   }
 </style>
 </head>
@@ -307,7 +304,7 @@ html_template = """<!DOCTYPE html>
   <div class="bg-image"></div>
   <div class="right-shade-overlay"></div>
 
-  <!-- Bloco de Texto Superior Direito (Fontes Bem Maiores) -->
+  <!-- Bloco de Texto Superior Direito -->
   <div class="headline-block">
     <div class="line-serif-1">__LINE_1__</div>
     <div class="pill-badge-wrap">
@@ -319,12 +316,12 @@ html_template = """<!DOCTYPE html>
     
     <div class="accent-rule"></div>
 
-    <!-- Filtro Mandatório com Texto Maior (27px) -->
+    <!-- Filtro Mandatório com Texto Maior (26px) -->
     <div class="qualifier-pill">
       <div class="qualifier-text">__QUALIFIER__</div>
     </div>
 
-    <!-- Subtexto Jurídico Informativo (20px) -->
+    <!-- Subtexto Jurídico Informativo (19px) -->
     <div class="support-text">__SUPPORT__</div>
 
     <!-- CTA Mandatório totalmente DENTRO do botão -->
