@@ -14,36 +14,36 @@ ads = [
         "id": "arte_petri_brandt_estilo_01",
         "bg": bg1,
         "bg_pos": "center center",
-        "line1": "CPR-F e Cédula:",
-        "pill": "renegociação",
-        "line2": "obrigatória por lei",
+        "line1": "Saiba que você",
+        "pill": "pode alongar",
+        "line2": "sua dívida rural",
         "accent_color": "#2DD4BF",  # Teal sofisticado igual ao image.png
         "qualifier": "Para dívidas rurais acima de R$500.000.",
-        "support": "O banco é obrigado a alongar o prazo do seu financiamento mantendo as taxas originais do Plano Safra (Súmula 298 do STJ).",
+        "support": "A legislação do crédito rural prevê a repactuação do cronograma de pagamento com base na sua capacidade real de pagamento.",
         "area": "DIREITO DO AGRONEGÓCIO"
     },
     {
         "id": "arte_petri_brandt_estilo_02",
         "bg": bg2,
         "bg_pos": "left center",
-        "line1": "Cédula vencendo?",
-        "pill": "não entregue",
-        "line2": "a sua fazenda",
+        "line1": "Cédula de Crédito:",
+        "pill": "você pode alongar",
+        "line2": "o prazo das parcelas",
         "accent_color": "#E5A93C",  # Dourado premium da Petri & Brandt
         "qualifier": "Para dívidas rurais acima de R$500.000.",
-        "support": "Não assine repactuações abusivas a 24% a.a. A lei garante prorrogação do passivo rural com até 3 anos de carência.",
+        "support": "Existem mecanismos previstos no Manual de Crédito Rural (MCR) e na Súmula 298 do STJ para prorrogação do financiamento.",
         "area": "DEFESA DO PRODUTOR RURAL"
     },
     {
         "id": "arte_petri_brandt_estilo_03",
         "bg": bg3,
         "bg_pos": "left center",
-        "line1": "Safra frustrada?",
-        "pill": "alongue a dívida",
-        "line2": "em até 10 anos",
+        "line1": "Dificuldade na safra?",
+        "pill": "saiba como alongar",
+        "line2": "o seu financiamento",
         "accent_color": "#C2A691",  # Areia refinada institucional
         "qualifier": "Para dívidas rurais acima de R$500.000.",
-        "support": "Queda de safra ou preço de mercado dão direito legal ao alongamento compulsório pelo MCR 2.6.9, mesmo com recusa bancária.",
+        "support": "Em casos de quebra de colheita ou variação de preços, a lei permite readequar as datas de vencimento da operação.",
         "area": "ADVOCACIA AGRONEGÓCIO"
     }
 ]
@@ -314,7 +314,7 @@ html_template = """<!DOCTYPE html>
       <div class="qualifier-text">__QUALIFIER__</div>
     </div>
 
-    <!-- Subtexto Jurídico -->
+    <!-- Subtexto Jurídico Informativo / Sem Promessa Exagerada -->
     <div class="support-text">__SUPPORT__</div>
 
     <!-- CTA Mandatório WhatsApp -->
