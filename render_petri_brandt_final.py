@@ -16,9 +16,9 @@ ads = [
         "line1": "Saiba que você",
         "pill": "pode alongar",
         "line2": "sua dívida rural",
-        "accent_color": "#2DD4BF",  # Teal sofisticado igual ao image.png
+        "accent_color": "#2DD4BF",  # Teal sofisticado
         "qualifier": "Para dívidas rurais acima de R$500.000.",
-        "support": "A legislação do crédito rural prevê a prorrogação das parcelas mantendo os juros originais contratados.",
+        "support": "A lei prevê a prorrogação das parcelas mantendo os juros originais contratados.",
         "area": "DIREITO DO AGRONEGÓCIO"
     },
     {
@@ -29,7 +29,7 @@ ads = [
         "line2": "o prazo das parcelas",
         "accent_color": "#D4A359",  # Ouro fosco elegante institucional
         "qualifier": "Para dívidas rurais acima de R$500.000.",
-        "support": "A Súmula 298 do STJ e o Manual de Crédito Rural asseguram o direito de readequar o cronograma de pagamento.",
+        "support": "A Súmula 298 do STJ assegura o direito de readequar o cronograma de pagamento.",
         "area": "DEFESA DO PRODUTOR RURAL"
     },
     {
@@ -40,7 +40,7 @@ ads = [
         "line2": "o financiamento",
         "accent_color": "#C2A691",  # Areia institucional
         "qualifier": "Para dívidas rurais acima de R$500.000.",
-        "support": "Em casos de quebra de safra ou oscilação de mercado, o produtor tem direito à repactuação dos vencimentos.",
+        "support": "Quebra de safra ou preço de mercado dão direito legal à repactuação dos vencimentos.",
         "area": "ADVOCACIA AGRONEGÓCIO"
     }
 ]
@@ -50,7 +50,7 @@ html_template = """<!DOCTYPE html>
 <head>
 <meta charset="UTF-8">
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,900;1,600;1,700&family=Rubik:wght@400;500;600;700;800;900&family=DM+Sans:wght@400;500;700&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,600;1,700&family=Rubik:wght@500;600;700;800;900&family=DM+Sans:wght@500;700&display=swap');
 
   * {
     margin: 0;
@@ -89,20 +89,20 @@ html_template = """<!DOCTYPE html>
     height: 1080px;
     background: linear-gradient(to right, 
       rgba(0,0,0,0) 0%, 
-      rgba(0,0,0,0) 38%, 
-      rgba(15, 23, 42, 0.42) 55%, 
-      rgba(12, 18, 34, 0.82) 75%, 
-      rgba(10, 15, 28, 0.96) 100%
+      rgba(0,0,0,0) 36%, 
+      rgba(15, 23, 42, 0.45) 54%, 
+      rgba(12, 18, 34, 0.85) 74%, 
+      rgba(10, 15, 28, 0.97) 100%
     );
     z-index: 2;
   }
 
-  /* Bloco de Headline no Canto Superior Direito com TEXTO GRANDE e sem efeitos de neon */
+  /* Bloco de Headline no Canto Superior Direito com TEXTOS BEM MAIORES */
   .headline-block {
     position: absolute;
-    top: 52px;
-    right: 48px;
-    width: 510px;
+    top: 45px;
+    right: 45px;
+    width: 535px;
     z-index: 10;
     display: flex;
     flex-direction: column;
@@ -111,10 +111,10 @@ html_template = """<!DOCTYPE html>
 
   .line-serif-1 {
     font-family: 'Playfair Display', Georgia, serif;
-    font-size: 64px;
+    font-size: 72px;
     font-weight: 700;
     color: #FFFFFF;
-    line-height: 1.05;
+    line-height: 1.04;
     letter-spacing: -0.5px;
   }
 
@@ -125,11 +125,11 @@ html_template = """<!DOCTYPE html>
 
   .pill-badge {
     display: inline-block;
-    padding: 2px 24px 6px 24px;
+    padding: 3px 26px 7px 26px;
     background: rgba(255, 255, 255, 0.12);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1.8px solid rgba(255, 255, 255, 0.45);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 2px solid rgba(255, 255, 255, 0.5);
     border-radius: 999px;
   }
 
@@ -137,91 +137,105 @@ html_template = """<!DOCTYPE html>
     font-family: 'Playfair Display', Georgia, serif;
     font-style: italic;
     font-weight: 600;
-    font-size: 52px;
+    font-size: 58px;
     color: #FFFFFF;
     letter-spacing: 0.5px;
   }
 
   .line-serif-2 {
     font-family: 'Playfair Display', Georgia, serif;
-    font-size: 64px;
+    font-size: 72px;
     font-weight: 700;
     color: #FFFFFF;
-    line-height: 1.05;
+    line-height: 1.04;
     letter-spacing: -0.5px;
   }
 
   /* Linha fina sólida de acento (sem neon, fosca e limpa) */
   .accent-rule {
-    width: 320px;
-    height: 4px;
+    width: 340px;
+    height: 4.5px;
     background: __ACCENT_COLOR__;
     margin: 16px 0 18px 0;
     border-radius: 2px;
   }
 
-  /* Filtro Mandatório: TEXTO BEM MAIOR e de fácil leitura no celular */
+  /* Filtro Mandatório: TEXTO BEM MAIOR e de fácil leitura imediata */
   .qualifier-pill {
     background: #17203D; /* Azul escuro oficial da marca */
-    border: 1.8px solid rgba(194, 166, 145, 0.7);
-    border-left: 6px solid __ACCENT_COLOR__;
-    border-radius: 8px;
-    padding: 13px 18px;
+    border: 2px solid rgba(194, 166, 145, 0.75);
+    border-left: 7px solid __ACCENT_COLOR__;
+    border-radius: 10px;
+    padding: 15px 20px;
     margin-bottom: 14px;
     width: 100%;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.3);
   }
 
   .qualifier-text {
     font-family: 'Rubik', sans-serif;
-    font-size: 24px;
+    font-size: 27px;
     font-weight: 800;
     color: #FFFFFF;
-    letter-spacing: -0.2px;
+    letter-spacing: -0.3px;
     line-height: 1.25;
   }
 
-  /* Subtexto Jurídico com Fonte Maior e sem promessa exagerada */
+  /* Subtexto Jurídico com Fonte BEM Maior (21px) */
   .support-text {
     font-family: 'DM Sans', sans-serif;
-    font-size: 18px;
+    font-size: 20px;
     font-weight: 500;
     color: #E2E8F0;
-    line-height: 1.4;
+    line-height: 1.38;
     margin-bottom: 20px;
     padding-left: 2px;
   }
 
-  /* Botão CTA Direto para WhatsApp (Maior, Limpo e sem neon) */
+  /* Botão CTA com a frase completa DENTRO do botão (perfeitamente contido e sem cortes) */
   .cta-badge {
     display: inline-flex;
     align-items: center;
-    gap: 12px;
+    gap: 14px;
     background: #FFFFFF;
     color: #0F172A;
-    padding: 14px 26px;
+    padding: 14px 24px;
     border-radius: 999px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    max-width: 440px;
+  }
+
+  .cta-badge svg {
+    width: 32px;
+    height: 32px;
+    fill: #25D366;
+    flex-shrink: 0;
+  }
+
+  .cta-badge-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .cta-main-text {
     font-family: 'Rubik', sans-serif;
-    font-weight: 800;
-    font-size: 15.5px;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+    font-weight: 900;
+    font-size: 16px;
+    line-height: 1.15;
+    color: #0F172A;
     text-transform: uppercase;
     letter-spacing: 0.3px;
   }
 
-  .cta-badge svg {
-    width: 22px;
-    height: 22px;
-    fill: #25D366;
-  }
-
-  .cta-subtext {
-    margin-top: 10px;
+  .cta-sub-text {
     font-family: 'Rubik', sans-serif;
-    font-size: 14.5px;
     font-weight: 700;
-    color: #FFFFFF;
+    font-size: 14.5px;
+    line-height: 1.2;
+    color: #166534; /* Verde escuro sofisticado */
     letter-spacing: -0.1px;
-    white-space: nowrap;
   }
 
   /* Canto Inferior Direito Curvado (IDÊNTICO ao image.png, sem glow de neon) */
@@ -229,8 +243,8 @@ html_template = """<!DOCTYPE html>
     position: absolute;
     bottom: -35px;
     right: -35px;
-    width: 500px;
-    height: 395px;
+    width: 450px;
+    height: 350px;
     z-index: 20;
     pointer-events: none;
   }
@@ -243,10 +257,10 @@ html_template = """<!DOCTYPE html>
   /* Conteúdo Institucional dentro do canto inferior direito */
   .corner-content {
     position: absolute;
-    bottom: 52px;
-    right: 52px;
+    bottom: 48px;
+    right: 48px;
     z-index: 25;
-    width: 350px;
+    width: 320px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -255,32 +269,32 @@ html_template = """<!DOCTYPE html>
 
   /* LOGO ÚNICA DA PETRI & BRANDT */
   .brand-logo-img {
-    height: 52px;
+    height: 48px;
     object-fit: contain;
     filter: brightness(0) invert(1); /* 100% branca e nítida */
-    margin-bottom: 12px;
+    margin-bottom: 10px;
   }
 
   .corner-divider {
-    width: 180px;
+    width: 160px;
     height: 1.5px;
     background: rgba(194, 166, 145, 0.75);
-    margin-bottom: 9px;
+    margin-bottom: 8px;
   }
 
   .corner-area {
     font-family: 'Rubik', sans-serif;
-    font-size: 12.5px;
+    font-size: 12px;
     font-weight: 700;
     letter-spacing: 2px;
     color: #F1F5F9;
     text-transform: uppercase;
-    margin-bottom: 3px;
+    margin-bottom: 2px;
   }
 
   .corner-oab {
     font-family: 'DM Sans', sans-serif;
-    font-size: 11.5px;
+    font-size: 11px;
     font-weight: 500;
     letter-spacing: 1px;
     color: #CBD5E1;
@@ -293,7 +307,7 @@ html_template = """<!DOCTYPE html>
   <div class="bg-image"></div>
   <div class="right-shade-overlay"></div>
 
-  <!-- Bloco de Texto Superior Direito (Fontes Maiores, sem neon) -->
+  <!-- Bloco de Texto Superior Direito (Fontes Bem Maiores) -->
   <div class="headline-block">
     <div class="line-serif-1">__LINE_1__</div>
     <div class="pill-badge-wrap">
@@ -305,30 +319,32 @@ html_template = """<!DOCTYPE html>
     
     <div class="accent-rule"></div>
 
-    <!-- Filtro Mandatório com Texto Maior -->
+    <!-- Filtro Mandatório com Texto Maior (27px) -->
     <div class="qualifier-pill">
       <div class="qualifier-text">__QUALIFIER__</div>
     </div>
 
-    <!-- Subtexto Jurídico Informativo / Sem Promessa Exagerada -->
+    <!-- Subtexto Jurídico Informativo (20px) -->
     <div class="support-text">__SUPPORT__</div>
 
-    <!-- CTA Mandatório WhatsApp -->
+    <!-- CTA Mandatório totalmente DENTRO do botão -->
     <div class="cta-badge">
       <svg viewBox="0 0 24 24">
         <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.664-.698c.969.54 1.861.855 2.796.855 3.18 0 5.767-2.587 5.767-5.766.001-3.18-2.585-5.766-5.767-5.766zm3.393 8.199c-.145.407-.741.77-1.028.818-.287.049-.652.072-2.102-.533-1.854-.775-3.053-2.678-3.146-2.802-.093-.124-.755-1.004-.755-1.916 0-.912.477-1.36.646-1.545.17-.186.372-.232.496-.232.124 0 .248.001.356.006.114.006.267-.043.418.321.155.372.527 1.285.573 1.378.046.093.078.201.016.325-.062.124-.093.201-.186.31-.093.109-.196.243-.28.326-.093.093-.19.195-.082.381.109.186.482.795 1.035 1.287.712.634 1.312.83 1.498.923.186.093.295.078.403-.046.109-.124.465-.542.589-.728.124-.186.248-.155.418-.093.17.062 1.085.511 1.271.604.186.093.31.14.356.217.046.078.046.45-.099.857z"/>
       </svg>
-      CLIQUE EM "ENVIAR MENSAGEM"
+      <div class="cta-badge-content">
+        <span class="cta-main-text">Toque em enviar mensagem</span>
+        <span class="cta-sub-text">e entenda a saída no WhatsApp</span>
+      </div>
     </div>
-    <div class="cta-subtext">👉 Toque em enviar mensagem e entenda a saída.</div>
   </div>
 
   <!-- Canto Inferior Direito Curvado (Identidade Visual Petri & Brandt) -->
   <div class="corner-badge-wrap">
-    <svg class="corner-svg" viewBox="0 0 500 395" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <svg class="corner-svg" viewBox="0 0 450 350" fill="none" xmlns="http://www.w3.org/2000/svg">
       <!-- Fundo Sólido Ink Blue elegante da banca -->
-      <path d="M500 0 C310 30 145 150 0 395 L500 395 Z" fill="#141C33"/>
-      <path d="M500 0 C310 30 145 150 0 395" stroke="__ACCENT_COLOR__" stroke-width="2.5" fill="none"/>
+      <path d="M450 0 C280 25 130 130 0 350 L450 350 Z" fill="#141C33"/>
+      <path d="M450 0 C280 25 130 130 0 350" stroke="__ACCENT_COLOR__" stroke-width="2.5" fill="none"/>
     </svg>
 
     <div class="corner-content">
